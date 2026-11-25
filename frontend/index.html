@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gestión Spa</title>
+
+    <!-- vincular la hoja de estilos para definir la apariencia de la página. -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- definir la estructura principal del panel de administración. -->
+    <div class="layout">
+
+        <!-- mostrar el menú lateral con las opciones de navegación. -->
+        <aside class="sidebar">
+
+            <!-- mostrar el nombre y el icono del sistema. -->
+            <div class="brand">
+                <div class="brand-icon">
+                    <img src="assets/icons/spa.svg" alt="">
+                </div>
+
+                <div>
+                    <h2>Gestión Spa</h2>
+                </div>
+            </div>
+
+            <!-- definir los enlaces para navegar entre las secciones del sistema. -->
+            <nav class="navigation">
+
+                <a href="#inicio" class="nav-link active">
+                    <img src="assets/icons/dashboard.svg" alt="">
+                    <span>Inicio</span>
+                </a>
+
+                <a href="#clientes" class="nav-link">
+                    <img src="assets/icons/users.svg" alt="">
+                    <span>Clientes</span>
+                </a>
+
+                <a href="#servicios" class="nav-link">
+                    <img src="assets/icons/services.svg" alt="">
+                    <span>Servicios</span>
+                </a>
+
+                <a href="#citas" class="nav-link">
+                    <img src="assets/icons/calendar.svg" alt="">
+                    <span>Citas</span>
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <!-- mostrar el contenido principal del panel de administración. -->
+        <main class="main-content">
+
+            <!-- mostrar el título del panel y el estado de conexión con el servidor. -->
+            <header class="topbar" id="inicio">
+
+                <h1>Panel de administración</h1>
+
+                <div class="connection-status">
+                    <span class="status-indicator"></span>
+                    <span id="estadoConexion">Comprobando conexión...</span>
+                </div>
+
+            </header>
+
+            <!-- mostrar un resumen de los registros existentes en el sistema. -->
+            <section class="statistics">
+
+                <!-- mostrar la cantidad total de clientes registrados. -->
+                <article class="stat-card">
+                    <div class="stat-icon">
+                        <img src="assets/icons/users.svg" alt="">
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Clientes registrados</p>
+                        <h3 id="totalClientes">0</h3>
+                    </div>
+                </article>
+
+                <!-- mostrar la cantidad total de servicios disponibles. -->
+                <article class="stat-card">
+                    <div class="stat-icon">
+                        <img src="assets/icons/services.svg" alt="">
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Servicios disponibles</p>
+                        <h3 id="totalServicios">0</h3>
+                    </div>
+                </article>
+
+                <!-- mostrar la cantidad total de citas registradas. -->
+                <article class="stat-card">
+                    <div class="stat-icon">
+                        <img src="assets/icons/calendar.svg" alt="">
+                    </div>
+
+                    <div class="stat-info">
+                        <p>Citas registradas</p>
+                        <h3 id="totalCitas">0</h3>
+                    </div>
+                </article>
+
+            </section>
+
+            <!-- mostrar la sección para consultar y buscar clientes. -->
+            <section id="clientes" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Clientes</h2>
+                </div>
+
+                <div class="table-card">
+
+                    <!-- mostrar el título, la descripción y las opciones de búsqueda de clientes. -->
+                    <div class="table-toolbar">
+
+                        <div class="table-description">
+                            <h3>Directorio de clientes</h3>
+                            <p>Consulta los datos de cada cliente.</p>
+                        </div>
+
+                        <div class="filter-bar">
+
+                            <!-- permitir ingresar el nombre del cliente que se desea buscar. -->
+                            <div class="search-box">
+                                <img src="assets/icons/search.svg" alt="">
+
+                                <input type="text" id="buscarCliente" placeholder="Buscar por nombre...">
+                            </div>
+
+                            <!-- ejecutar la consulta de clientes según el nombre ingresado. -->
+                            <button class="btn btn-primary" onclick="cargarClientes()">
+                                Buscar
+                            </button>
+
+                            <!-- limpiar el campo de búsqueda y consultar nuevamente todos los clientes. -->
+                            <button class="btn btn-secondary" onclick="limpiarCliente()">
+                                Limpiar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- mostrar dinámicamente la tabla con los datos de los clientes. -->
+                    <div class="table-container" id="listaClientes"></div>
+
+                </div>
+
+            </section>
+
+            <!-- mostrar la sección para consultar y buscar servicios. -->
+            <section id="servicios" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Servicios</h2>
+                </div>
+
+                <div class="table-card">
+
+                    <!-- mostrar el título, la descripción y las opciones de búsqueda de servicios. -->
+                    <div class="table-toolbar">
+
+                        <div class="table-description">
+                            <h3>Tratamientos del spa</h3>
+                            <p>Consulta los servicios y sus características.</p>
+                        </div>
+
+                        <div class="filter-bar">
+
+                            <!-- permitir ingresar el nombre del servicio que se desea buscar. -->
+                            <div class="search-box">
+                                <img src="assets/icons/search.svg" alt="">
+
+                                <input type="text" id="buscarServicio" placeholder="Buscar servicio...">
+                            </div>
+
+                            <!-- ejecutar la consulta de servicios según el nombre ingresado. -->
+                            <button class="btn btn-primary" onclick="cargarServicios()">
+                                Buscar
+                            </button>
+
+                            <!-- limpiar el campo de búsqueda y consultar nuevamente todos los servicios. -->
+                            <button class="btn btn-secondary" onclick="limpiarServicio()">
+                                Limpiar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- mostrar dinámicamente la tabla con los datos de los servicios. -->
+                    <div class="table-container" id="listaServicios"></div>
+
+                </div>
+
+            </section>
+
+            <!-- mostrar la sección para consultar y filtrar las citas registradas. -->
+            <section id="citas" class="content-section">
+
+                <div class="section-heading">
+                    <h2>Citas</h2>
+                </div>
+
+                <div class="table-card">
+
+                    <!-- mostrar el título, la descripción y las opciones de filtrado de citas. -->
+                    <div class="table-toolbar">
+
+                        <div class="table-description">
+                            <h3>Agenda de citas</h3>
+                            <p>Filtra los registros según su estado.</p>
+                        </div>
+
+                        <div class="filter-bar">
+
+                            <!-- permitir seleccionar el estado por el que se desean filtrar las citas. -->
+                            <select id="filtroEstado">
+                                <option value="">Todos los estados</option>
+                                <option value="Pendiente">Pendiente</option>
+                                <option value="Confirmada">Confirmada</option>
+                                <option value="Completada">Completada</option>
+                                <option value="Cancelada">Cancelada</option>
+                            </select>
+
+                            <!-- ejecutar la consulta de citas aplicando el estado seleccionado. -->
+                            <button class="btn btn-primary" onclick="cargarCitas()">
+                                Filtrar
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- mostrar dinámicamente la tabla con los datos de las citas. -->
+                    <div class="table-container" id="listaCitas"></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- vincular el archivo javascript encargado de gestionar las consultas y la interacción con el sistema. -->
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>
