@@ -1,13 +1,11 @@
 const express = require("express");
 const router = express.Router();
+const controlador = require("../controllers/clienteController");
 
-const clienteController = require("../controllers/clienteController");
+router.get("/", controlador.obtenerClientes);
+router.post("/", controlador.crearCliente);
+router.get("/:id", controlador.obtenerClientePorId);
+router.put("/:id", controlador.actualizarCliente);
+router.delete("/:id", controlador.eliminarCliente);
 
-// consultar todos los clientes y buscar por nombre.
-router.get("/", clienteController.obtenerClientes);
-
-// consultar un cliente mediante su identificador.
-router.get("/:id", clienteController.obtenerClientePorId);
-
-// exportar el enrutador para utilizarlo desde el archivo principal del servidor.
 module.exports = router;

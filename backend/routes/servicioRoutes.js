@@ -1,13 +1,11 @@
 const express = require("express");
 const router = express.Router();
+const controlador = require("../controllers/servicioController");
 
-const servicioController = require("../controllers/servicioController");
+router.get("/", controlador.obtenerServicios);
+router.post("/", controlador.crearServicio);
+router.get("/:id", controlador.obtenerServicioPorId);
+router.put("/:id", controlador.actualizarServicio);
+router.delete("/:id", controlador.eliminarServicio);
 
-// consultar todos los servicios y aplicar filtros.
-router.get("/", servicioController.obtenerServicios);
-
-// consultar un servicio mediante su identificador.
-router.get("/:id", servicioController.obtenerServicioPorId);
-
-// exportar el enrutador para utilizarlo desde el archivo principal del servidor.
 module.exports = router;

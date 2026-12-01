@@ -1,13 +1,11 @@
 const express = require("express");
 const router = express.Router();
+const controlador = require("../controllers/citaController");
 
-const citaController = require("../controllers/citaController");
+router.get("/", controlador.obtenerCitas);
+router.post("/", controlador.crearCita);
+router.get("/:id", controlador.obtenerCitaPorId);
+router.put("/:id", controlador.actualizarCita);
+router.delete("/:id", controlador.eliminarCita);
 
-// consultar todas las citas y filtrar por estado.
-router.get("/", citaController.obtenerCitas);
-
-// consultar una cita mediante su identificador.
-router.get("/:id", citaController.obtenerCitaPorId);
-
-// exportar el enrutador para utilizarlo desde el archivo principal del servidor.
 module.exports = router;

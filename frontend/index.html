@@ -7,22 +7,18 @@
 
     <title>Gestión Spa</title>
 
-    <!-- vincular la hoja de estilos para definir la apariencia de la página. -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- definir la estructura principal del panel de administración. -->
     <div class="layout">
 
-        <!-- mostrar el menú lateral con las opciones de navegación. -->
         <aside class="sidebar">
 
-            <!-- mostrar el nombre y el icono del sistema. -->
             <div class="brand">
                 <div class="brand-icon">
-                    <img src="assets/icons/spa.svg" alt="">
+                    <img src="assets/icons/spa.svg" alt="Logo">
                 </div>
 
                 <div>
@@ -30,9 +26,7 @@
                 </div>
             </div>
 
-            <!-- definir los enlaces para navegar entre las secciones del sistema. -->
             <nav class="navigation">
-
                 <a href="#inicio" class="nav-link active">
                     <img src="assets/icons/dashboard.svg" alt="">
                     <span>Inicio</span>
@@ -52,15 +46,12 @@
                     <img src="assets/icons/calendar.svg" alt="">
                     <span>Citas</span>
                 </a>
-
             </nav>
 
         </aside>
 
-        <!-- mostrar el contenido principal del panel de administración. -->
         <main class="main-content">
 
-            <!-- mostrar el título del panel y el estado de conexión con el servidor. -->
             <header class="topbar" id="inicio">
 
                 <h1>Panel de administración</h1>
@@ -72,10 +63,8 @@
 
             </header>
 
-            <!-- mostrar un resumen de los registros existentes en el sistema. -->
             <section class="statistics">
 
-                <!-- mostrar la cantidad total de clientes registrados. -->
                 <article class="stat-card">
                     <div class="stat-icon">
                         <img src="assets/icons/users.svg" alt="">
@@ -87,7 +76,6 @@
                     </div>
                 </article>
 
-                <!-- mostrar la cantidad total de servicios disponibles. -->
                 <article class="stat-card">
                     <div class="stat-icon">
                         <img src="assets/icons/services.svg" alt="">
@@ -99,7 +87,6 @@
                     </div>
                 </article>
 
-                <!-- mostrar la cantidad total de citas registradas. -->
                 <article class="stat-card">
                     <div class="stat-icon">
                         <img src="assets/icons/calendar.svg" alt="">
@@ -113,7 +100,7 @@
 
             </section>
 
-            <!-- mostrar la sección para consultar y buscar clientes. -->
+            <!-- módulo de clientes -->
             <section id="clientes" class="content-section">
 
                 <div class="section-heading">
@@ -122,45 +109,40 @@
 
                 <div class="table-card">
 
-                    <!-- mostrar el título, la descripción y las opciones de búsqueda de clientes. -->
                     <div class="table-toolbar">
 
                         <div class="table-description">
                             <h3>Directorio de clientes</h3>
-                            <p>Consulta los datos de cada cliente.</p>
+                            <p>Administra la información de los clientes.</p>
                         </div>
 
                         <div class="filter-bar">
 
-                            <!-- permitir ingresar el nombre del cliente que se desea buscar. -->
                             <div class="search-box">
                                 <img src="assets/icons/search.svg" alt="">
 
-                                <input type="text" id="buscarCliente" placeholder="Buscar por nombre...">
+                                <input
+                                    type="text"
+                                    id="buscarCliente"
+                                    placeholder="Buscar por nombre..."
+                                >
                             </div>
 
-                            <!-- ejecutar la consulta de clientes según el nombre ingresado. -->
-                            <button class="btn btn-primary" onclick="cargarClientes()">
-                                Buscar
-                            </button>
-
-                            <!-- limpiar el campo de búsqueda y consultar nuevamente todos los clientes. -->
-                            <button class="btn btn-secondary" onclick="limpiarCliente()">
-                                Limpiar
+                            <button class="btn btn-primary" id="btnNuevoCliente">
+                                Nuevo cliente
                             </button>
 
                         </div>
 
                     </div>
 
-                    <!-- mostrar dinámicamente la tabla con los datos de los clientes. -->
                     <div class="table-container" id="listaClientes"></div>
 
                 </div>
 
             </section>
 
-            <!-- mostrar la sección para consultar y buscar servicios. -->
+            <!-- módulo de servicios -->
             <section id="servicios" class="content-section">
 
                 <div class="section-heading">
@@ -169,45 +151,40 @@
 
                 <div class="table-card">
 
-                    <!-- mostrar el título, la descripción y las opciones de búsqueda de servicios. -->
                     <div class="table-toolbar">
 
                         <div class="table-description">
                             <h3>Tratamientos del spa</h3>
-                            <p>Consulta los servicios y sus características.</p>
+                            <p>Administra los servicios y sus características.</p>
                         </div>
 
                         <div class="filter-bar">
 
-                            <!-- permitir ingresar el nombre del servicio que se desea buscar. -->
                             <div class="search-box">
                                 <img src="assets/icons/search.svg" alt="">
 
-                                <input type="text" id="buscarServicio" placeholder="Buscar servicio...">
+                                <input
+                                    type="text"
+                                    id="buscarServicio"
+                                    placeholder="Buscar servicio..."
+                                >
                             </div>
 
-                            <!-- ejecutar la consulta de servicios según el nombre ingresado. -->
-                            <button class="btn btn-primary" onclick="cargarServicios()">
-                                Buscar
-                            </button>
-
-                            <!-- limpiar el campo de búsqueda y consultar nuevamente todos los servicios. -->
-                            <button class="btn btn-secondary" onclick="limpiarServicio()">
-                                Limpiar
+                            <button class="btn btn-primary" id="btnNuevoServicio">
+                                Nuevo servicio
                             </button>
 
                         </div>
 
                     </div>
 
-                    <!-- mostrar dinámicamente la tabla con los datos de los servicios. -->
                     <div class="table-container" id="listaServicios"></div>
 
                 </div>
 
             </section>
 
-            <!-- mostrar la sección para consultar y filtrar las citas registradas. -->
+            <!-- módulo de citas -->
             <section id="citas" class="content-section">
 
                 <div class="section-heading">
@@ -216,17 +193,15 @@
 
                 <div class="table-card">
 
-                    <!-- mostrar el título, la descripción y las opciones de filtrado de citas. -->
                     <div class="table-toolbar">
 
                         <div class="table-description">
                             <h3>Agenda de citas</h3>
-                            <p>Filtra los registros según su estado.</p>
+                            <p>Registra y administra las citas del spa.</p>
                         </div>
 
                         <div class="filter-bar">
 
-                            <!-- permitir seleccionar el estado por el que se desean filtrar las citas. -->
                             <select id="filtroEstado">
                                 <option value="">Todos los estados</option>
                                 <option value="Pendiente">Pendiente</option>
@@ -235,16 +210,14 @@
                                 <option value="Cancelada">Cancelada</option>
                             </select>
 
-                            <!-- ejecutar la consulta de citas aplicando el estado seleccionado. -->
-                            <button class="btn btn-primary" onclick="cargarCitas()">
-                                Filtrar
+                            <button class="btn btn-primary" id="btnNuevaCita">
+                                Nueva cita
                             </button>
 
                         </div>
 
                     </div>
 
-                    <!-- mostrar dinámicamente la tabla con los datos de las citas. -->
                     <div class="table-container" id="listaCitas"></div>
 
                 </div>
@@ -255,9 +228,57 @@
 
     </div>
 
-    <!-- vincular el archivo javascript encargado de gestionar las consultas y la interacción con el sistema. -->
+    <!-- ventana modal para crear y editar registros -->
+    <div id="modalRegistro" class="modal-overlay" aria-hidden="true">
+
+        <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="tituloModal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="tituloModal">Nuevo registro</h2>
+                    <p id="descripcionModal">Completa la información solicitada.</p>
+                </div>
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="btnCerrarModal"
+                    aria-label="Cerrar"
+                >
+                    ×
+                </button>
+
+            </div>
+
+            <form id="formularioRegistro" novalidate>
+
+                <input type="hidden" id="registroId">
+
+                <div id="camposFormulario" class="modal-fields"></div>
+
+                <div class="modal-actions">
+
+                    <button type="button" class="btn btn-secondary" id="btnCancelarModal">
+                        Cancelar
+                    </button>
+
+                    <button type="submit" class="btn btn-primary" id="btnGuardarRegistro">
+                        Guardar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- notificaciones generales -->
+    <div id="notificacion" class="notification" role="status"></div>
+
     <script src="js/app.js"></script>
 
 </body>
-
 </html>

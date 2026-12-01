@@ -1,114 +1,251 @@
 const Cita = require("../models/Cita");
+const Cliente = require("../models/Cliente");
+const Servicio = require("../models/Servicio");
 const mongoose = require("mongoose");
+
+const estadosValidos = [
+    "Pendiente",
+    "Confirmada",
+    "Completada",
+    "Cancelada"
+];
+
+const validarId = (id) => mongoose.Types.ObjectId.isValid(id);
 
 // obtener todas las citas o filtrarlas por estado.
 const obtenerCitas = async (req, res) => {
     try {
-
-        // obtener el estado enviado mediante los parámetros de consulta.
         const { estado } = req.query;
 
-        // inicializar un filtro vacío para consultar todas las citas.
-        let filtro = {};
-
-        // agregar el estado al filtro cuando se recibe como parámetro.
-        if (estado) {
-            filtro.estado = estado;
+        if (estado && !estadosValidos.includes(estado)) {
+            return res.status(400).json({
+                mensaje: "El estado seleccionado no es válido."
+            });
         }
 
-        // consultar las citas aplicando el filtro correspondiente.
+        const filtro = estado ? { estado } : {};
+
         const citas = await Cita.find(filtro)
-
-            // obtener la información del cliente relacionado con cada cita.
-            .populate(
-                "clienteId",
-                "nombre telefono correo"
-            )
-
-            // obtener la información del servicio relacionado con cada cita.
-            .populate(
-                "servicioId",
-                "nombre precio duracionMinutos"
-            )
-
-            // ordenar las citas por fecha y hora de manera ascendente.
+            .populate("clienteId", "nombre telefono correo")
+            .populate("servicioId", "nombre precio duracionMinutos")
             .sort({ fechaHora: 1 });
 
-        // enviar la respuesta con el total de citas y los datos obtenidos.
         res.status(200).json({
             mensaje: "Citas consultadas correctamente.",
             total: citas.length,
             datos: citas
         });
-
     } catch (error) {
-
-        // enviar un error del servidor si ocurre algún problema durante la consulta.
         res.status(500).json({
-            mensaje: "Error al consultar las citas.",
-            error: error.message
+            mensaje: "Error al consultar las citas."
         });
-
     }
 };
 
-
-// obtener una cita específica mediante su identificador.
+// obtener una cita mediante su identificador.
 const obtenerCitaPorId = async (req, res) => {
     try {
-
-        // obtener el identificador de la cita enviado en los parámetros de la ruta.
-        const { id } = req.params;
-
-        // validar que el identificador tenga un formato válido de ObjectId.
-        if (!mongoose.Types.ObjectId.isValid(id)) {
+        if (!validarId(req.params.id)) {
             return res.status(400).json({
                 mensaje: "El identificador de la cita no es válido."
             });
         }
 
-        // buscar la cita por su identificador y obtener la información relacionada.
-        const cita = await Cita.findById(id)
+        const cita = await Cita.findById(req.params.id)
+            .populate("clienteId", "nombre telefono correo")
+            .populate("servicioId", "nombre precio duracionMinutos");
 
-            // obtener la información del cliente relacionado con la cita.
-            .populate(
-                "clienteId",
-                "nombre telefono correo"
-            )
-
-            // obtener la información del servicio relacionado con la cita.
-            .populate(
-                "servicioId",
-                "nombre precio duracionMinutos"
-            );
-
-        // verificar si la cita existe en la base de datos.
         if (!cita) {
             return res.status(404).json({
                 mensaje: "No se encontró la cita."
             });
         }
 
-        // enviar la respuesta con los datos de la cita encontrada.
         res.status(200).json({
             mensaje: "Cita consultada correctamente.",
             datos: cita
         });
-
     } catch (error) {
-
-        // enviar un error del servidor si ocurre algún problema durante la consulta.
         res.status(500).json({
-            mensaje: "Error al consultar la cita.",
-            error: error.message
+            mensaje: "Error al consultar la cita."
         });
-
     }
 };
 
+// validar los datos enviados para registrar o actualizar una cita.
+const validarCita = async (datos) => {
+    const {
+        clienteId,
+        servicioId,
+        fechaHora,
+        estado,
+        observaciones = ""
+    } = datos;
 
-// exportar las funciones para utilizarlas desde otros archivos.
+    if (!clienteId || !validarId(clienteId)) {
+        return {
+            campo: "clienteId",
+            mensaje: "Selecciona un cliente válido."
+        };
+    }
+
+    if (!servicioId || !validarId(servicioId)) {
+        return {
+            campo: "servicioId",
+            mensaje: "Selecciona un servicio válido."
+        };
+    }
+
+    const fecha = new Date(fechaHora);
+
+    if (!fechaHora || Number.isNaN(fecha.getTime())) {
+        return {
+            campo: "fechaHora",
+            mensaje: "Selecciona una fecha y hora válidas."
+        };
+    }
+
+    if (estado && !estadosValidos.includes(estado)) {
+        return {
+            campo: "estado",
+            mensaje: "Selecciona un estado válido."
+        };
+    }
+
+    const clienteExiste = await Cliente.exists({
+        _id: clienteId
+    });
+
+    if (!clienteExiste) {
+        return {
+            campo: "clienteId",
+            mensaje: "El cliente seleccionado ya no existe."
+        };
+    }
+
+    const servicioExiste = await Servicio.exists({
+        _id: servicioId,
+        disponible: true
+    });
+
+    if (!servicioExiste) {
+        return {
+            campo: "servicioId",
+            mensaje: "El servicio no existe o no está disponible."
+        };
+    }
+
+    return {
+        datos: {
+            clienteId,
+            servicioId,
+            fechaHora: fecha,
+            estado: estado || "Pendiente",
+            observaciones: String(observaciones).trim()
+        }
+    };
+};
+
+// registrar una nueva cita.
+const crearCita = async (req, res) => {
+    try {
+        const validacion = await validarCita(req.body);
+
+        if (validacion.campo) {
+            return res.status(400).json(validacion);
+        }
+
+        const cita = await Cita.create(validacion.datos);
+
+        const citaCompleta = await Cita.findById(cita._id)
+            .populate("clienteId", "nombre telefono correo")
+            .populate("servicioId", "nombre precio duracionMinutos");
+
+        res.status(201).json({
+            mensaje: "Cita registrada correctamente.",
+            datos: citaCompleta
+        });
+    } catch (error) {
+        res.status(500).json({
+            mensaje: "Error al registrar la cita."
+        });
+    }
+};
+
+// actualizar una cita existente.
+const actualizarCita = async (req, res) => {
+    try {
+        if (!validarId(req.params.id)) {
+            return res.status(400).json({
+                mensaje: "El identificador de la cita no es válido."
+            });
+        }
+
+        const validacion = await validarCita(req.body);
+
+        if (validacion.campo) {
+            return res.status(400).json(validacion);
+        }
+
+        const cita = await Cita.findByIdAndUpdate(
+            req.params.id,
+            validacion.datos,
+            {
+                new: true,
+                runValidators: true
+            }
+        )
+            .populate("clienteId", "nombre telefono correo")
+            .populate("servicioId", "nombre precio duracionMinutos");
+
+        if (!cita) {
+            return res.status(404).json({
+                mensaje: "No se encontró la cita."
+            });
+        }
+
+        res.status(200).json({
+            mensaje: "Cita actualizada correctamente.",
+            datos: cita
+        });
+    } catch (error) {
+        res.status(500).json({
+            mensaje: "Error al actualizar la cita."
+        });
+    }
+};
+
+// eliminar una cita.
+const eliminarCita = async (req, res) => {
+    try {
+        if (!validarId(req.params.id)) {
+            return res.status(400).json({
+                mensaje: "El identificador de la cita no es válido."
+            });
+        }
+
+        const cita = await Cita.findByIdAndDelete(req.params.id);
+
+        if (!cita) {
+            return res.status(404).json({
+                mensaje: "No se encontró la cita."
+            });
+        }
+
+        res.status(200).json({
+            mensaje: "Cita eliminada correctamente."
+        });
+    } catch (error) {
+        res.status(500).json({
+            mensaje: "Error al eliminar la cita."
+        });
+    }
+};
+
 module.exports = {
     obtenerCitas,
-    obtenerCitaPorId
+    obtenerCitaPorId,
+    crearCita,
+    actualizarCita,
+    eliminarCita
 };

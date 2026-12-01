@@ -390,6 +390,7 @@ select:focus {
     background-color: #e1e8e1;
 }
 
+
 /* tablas generadas con los datos de MongoDB */
 .table-container {
     width: 100%;
@@ -397,6 +398,16 @@ select:focus {
     border: 1px solid #e6ebe6;
     border-radius: 10px;
     background-color: white;
+}
+
+
+.btn-action.danger {
+    background: #dc3545;
+    color: #ffffff;
+}
+
+.btn-action.danger:hover {
+    background: #bb2d3b;
 }
 
 .table-container table {
@@ -581,4 +592,262 @@ select:focus {
     .table-container table {
         min-width: 550px;
     }
+}
+
+
+
+/* botón para registrar un nuevo cliente */
+.btn-add {
+    background-color: #e8f0e9;
+    color: #315b43;
+}
+
+.btn-add:hover {
+    background-color: #dce9de;
+}
+
+/* botones de acciones de la tabla */
+.actions-cell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    white-space: nowrap;
+}
+
+.btn-action {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-edit {
+    background-color: #e8f0e9;
+    color: #315b43;
+}
+
+.btn-edit:hover {
+    background-color: #d7e6d9;
+}
+
+.btn-delete {
+    background-color: #f9e9e7;
+    color: #a4473c;
+}
+
+.btn-delete:hover {
+    background-color: #f2d8d5;
+}
+
+/* fondo del formulario emergente */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-color: rgba(24, 39, 30, 0.48);
+}
+
+.modal-overlay[hidden] {
+    display: none;
+}
+
+/* tarjeta del formulario */
+.modal-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 27px;
+    border-radius: 14px;
+    background-color: white;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+    animation: modalEntrada 0.2s ease;
+}
+
+@keyframes modalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* encabezado del formulario */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    margin-bottom: 5px;
+    color: #293e33;
+    font-size: 20px;
+}
+
+.modal-header p {
+    color: #89958c;
+    font-size: 12px;
+}
+
+.modal-close {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 7px;
+    background-color: #edf1ed;
+    color: #53665a;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    background-color: #e1e8e1;
+}
+
+/* campos del formulario */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    color: #455d4b;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 13px;
+    border: 1px solid #e1e7e1;
+    border-radius: 8px;
+    outline: none;
+    background-color: #fbfcfa;
+    color: #354a3c;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.form-group input:focus {
+    border-color: #71947a;
+    box-shadow: 0 0 0 3px #71947a18;
+}
+
+.form-group input::placeholder {
+    color: #a0aaa2;
+}
+
+/* botones del formulario */
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* mensajes de respuesta de las operaciones */
+.message-box {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.message-success {
+    border: 1px solid #cce4d1;
+    background-color: #edf7ef;
+    color: #315b43;
+}
+
+.message-error {
+    border: 1px solid #f0d0cc;
+    background-color: #fdf0ee;
+    color: #a4473c;
+}
+
+/* ajustes del formulario en celulares */
+@media (max-width: 700px) {
+    .modal-card {
+        padding: 21px;
+    }
+
+    .modal-actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal-actions button {
+        width: 100%;
+    }
+
+    .actions-cell {
+        gap: 5px;
+    }
+
+    .btn-action {
+        padding: 7px 8px;
+    }
+}
+
+
+
+/* mostrar los mensajes de validación debajo de cada campo. */
+.field-error {
+    display: block;
+    min-height: 0;
+    color: #c0443d;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.field-error:empty {
+    display: none;
+}
+
+/* resaltar los campos que contienen información incorrecta. */
+.form-group input.input-error {
+    border-color: #d45b53;
+    background-color: #fffafa;
+}
+
+.form-group input.input-error:focus {
+    border-color: #d45b53;
+    box-shadow: 0 0 0 3px rgba(212, 91, 83, 0.12);
+}
+
+/* resaltar los campos que ya fueron corregidos. */
+.form-group input.input-valid {
+    border-color: #76a184;
+}
+
+
+/* mostrar el modal únicamente cuando se encuentre activo. */
+
+.modal-overlay:not(.active) {
+    display: none !important;
+}
+
+.modal-overlay.active {
+    display: flex !important;
 }
